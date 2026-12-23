@@ -800,8 +800,8 @@ function readCanonicalSkillKey(frontmatter: Record<string, unknown>, metadata: R
 
 /**
  * The bundled operating skills every lead agent receives as coordination
- * plumbing (coordination, board usage, planning, hiring, proactive automation,
- * memory). A seeded or hired CEO must arrive with these enabled: an agent's
+ * plumbing (coordination, board usage, planning, hiring, learning, proactive
+ * automation, memory). A seeded or hired CEO must arrive with these enabled: an agent's
  * runtime only receives skills in its own desired set, so a CEO with an empty
  * set truthfully reports these as not installed. Mirrors the repo-root
  * `skills/` bundle that `syncBundledSkills` imports into every
@@ -812,6 +812,7 @@ export const PAPERCLIP_CORE_SKILL_KEYS = [
   "paperclipai/paperclip/paperclip-board",
   "paperclipai/paperclip/paperclip-converting-plans-to-tasks",
   "paperclipai/paperclip/paperclip-create-agent",
+  "paperclipai/paperclip/paperclip-learning",
   "paperclipai/paperclip/paperclip-proactive-automation",
   "paperclipai/paperclip/para-memory-files",
 ] as const;

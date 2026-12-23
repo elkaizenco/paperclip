@@ -427,3 +427,19 @@ describe("bundled proactive automation skill package", () => {
     expect(imported.fileInventory.map((entry) => entry.path)).toEqual(["SKILL.md"]);
   });
 });
+
+describe("bundled learning skill package", () => {
+  it("imports paperclip-learning cleanly as a markdown-only skill", async () => {
+    const skillDir = path.resolve(import.meta.dirname, "../../../skills/paperclip-learning");
+    const imported = await readLocalSkillImportFromDirectory(
+      "11111111-1111-1111-1111-111111111111",
+      skillDir,
+      { metadata: { sourceKind: "paperclip_bundled" } },
+    );
+
+    expect(imported.key).toBe("paperclipai/paperclip/paperclip-learning");
+    expect(imported.trustLevel).toBe("markdown_only");
+    expect(imported.description).toContain("Learn from finished work");
+    expect(imported.fileInventory.map((entry) => entry.path)).toEqual(["SKILL.md"]);
+  });
+});
